@@ -1570,8 +1570,8 @@
         "Exterior corner with sculpted white facade and timber-look soffit"
       ],
       [
-        "ruchit-phase1-living-room-wide",
-        "Wide living room view with wall panelling and full-height glazing"
+        "ruchit-phase1-living-room-staged",
+        "Virtually staged Ruchit Residence living room with a cream sofa, two taupe armchairs and wall panelling"
       ],
       [
         "ruchit-phase1-living-room-panelling",
@@ -1873,5 +1873,92 @@
         "duration": 8.71
       }
     ]
+  },
+  {
+    "slug": "hair-tresses-luxe-salon",
+    "title": "Hair Tresses Luxe Salon",
+    "location": "The Medallion, Sector 68, Mohali",
+    "type": "Commercial",
+    "year": "October 2026",
+    "cover": "hair-tresses-storefront",
+    "coverAlt": "Glazed Hair Tresses Luxe entrance with reception and waiting seats in Sector 68, Mohali",
+    "seoTitle": "Hair Tresses Luxe Salon Interior, Mohali | DMS Studio",
+    "seo": "Tour Hair Tresses Luxe Salon at The Medallion, Sector 68, Mohali. See the reception, arched styling stations and nail bar designed by DMS Studio.",
+    "short": "Walk into Hair Tresses Luxe at The Medallion and you can see reception, a row of arched styling mirrors and the lit nail display from the entrance.",
+    "description": "We designed and built the interiors for Hair Tresses Luxe Salon at The Medallion in Sector 68, Mohali. The project was completed in October 2026. The salon is long and narrow, so the layout starts with a simple idea: keep the middle clear and give each service a spot of its own.",
+    "concept": "The curved desk sits just inside the glass entrance, opposite the waiting chairs. The hair stations line one wall, with warm sconces between the dark-framed mirrors. Across the aisle, the fluted manicure table sits in front of an arch lined with nail colours.",
+    "scope": "Our work covered the 3D layout, interior design and fit-out. The portfolio photos show the reception, styling stations, manicure desk, pedicure seating and a private treatment room.",
+    "materials": "Pale textured walls and a wood-look floor soften the room. Dark mirror frames pick out the arches, while warm sconces and small spotlights draw attention to the mirrors and nail display.",
+    "gallery": [
+      [
+        "hair-tresses-storefront",
+        "Glazed Hair Tresses Luxe entrance with reception and waiting seats in Sector 68, Mohali"
+      ],
+      [
+        "hair-tresses-salon-floor",
+        "Main salon aisle with suspended ceiling panels and salon workstations"
+      ],
+      [
+        "hair-tresses-styling-stations",
+        "Arched styling mirrors, warm wall sconces and tan salon chairs"
+      ],
+      [
+        "hair-tresses-reception",
+        "Curved reception desk and illuminated Hair Tresses Luxe monogram"
+      ],
+      [
+        "hair-tresses-nail-station",
+        "Fluted manicure desk beside the illuminated arched nail colour display"
+      ],
+      [
+        "hair-tresses-pedicure",
+        "Tan pedicure chair against the textured line-art feature wall"
+      ],
+      [
+        "hair-tresses-treatment-room",
+        "Private treatment room with built-in storage and washbasin"
+      ]
+    ],
+    "conceptGallery": [
+      [
+        "hair-tresses-concept-plan",
+        "3D concept: overhead plan of the salon layout"
+      ],
+      [
+        "hair-tresses-concept-styling",
+        "3D concept: arched hair styling stations"
+      ],
+      [
+        "hair-tresses-concept-nails",
+        "3D concept: manicure station and arched product display"
+      ]
+    ],
+    "videos": [
+      {
+        "file": "salon-walkthrough.mp4",
+        "caption": "Hair Tresses Luxe Salon • opening walkthrough",
+        "poster": "videos/optimized/salon-walkthrough-poster.jpg",
+        "width": 720,
+        "height": 1280,
+        "duration": 22.011
+      }
+    ],
+    "service": "commercial-interiors",
+    "photoCredit": "DMS Studio · AI-assisted colour grading and cleanup",
+    "faqs": [
+      {
+        "q": "Where is Hair Tresses Luxe Salon?",
+        "a": "It is at The Medallion, Sector 68, Mohali, Punjab. DMS Studio completed the interior project in October 2026."
+      },
+      {
+        "q": "How did DMS Studio lay out the salon?",
+        "a": "Reception and waiting sit by the entrance. The hair stations run along one side of the main aisle, and the manicure desk and nail display sit across from them."
+      },
+      {
+        "q": "Can DMS Studio help with a new salon fit-out in Mohali?",
+        "a": "Yes. Share your floor plan, the services you plan to offer and the number of chairs or stations you need. We can discuss layout, lighting and what the fit-out would cover."
+      }
+    ],
+    "cardCopy": "A Sector 68 salon with a curved reception desk, arched styling mirrors and a nail bar along one clear aisle."
   }
 ]

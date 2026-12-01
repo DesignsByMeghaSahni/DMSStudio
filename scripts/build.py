@@ -13,7 +13,7 @@ LOCATIONS=json.loads((ROOT/'content/locations.json').read_text())
 SERVICE_DETAILS=json.loads((ROOT/'content/service-details.json').read_text())
 SOCIAL=json.loads((ROOT/'content/social-links.json').read_text())
 DIMS=json.loads((ROOT/'assets/image-dimensions.json').read_text())
-PROJECT_ASSET_PREFIXES={'babbar-':'babbar-residency','opera-':'opera-home','essentia-':'essentia-salon','yogesh-zirakpur-':'yogesh-residence','evaan-joshi-':'evaan-joshi','falcon-66-':'falcon-66','sachdeva-125-':'sachdeva-125','tdi-wellington-':'tdi-wellington-3bhk','sheena-nail-':'sheena-3b2-nail-studio','prince-123-':'prince-residence','ruchit-phase1-':'ruchit-phase-1'}
+PROJECT_ASSET_PREFIXES={'babbar-':'babbar-residency','opera-':'opera-home','essentia-':'essentia-salon','yogesh-zirakpur-':'yogesh-residence','evaan-joshi-':'evaan-joshi','falcon-66-':'falcon-66','sachdeva-125-':'sachdeva-125','tdi-wellington-':'tdi-wellington-3bhk','sheena-nail-':'sheena-3b2-nail-studio','prince-123-':'prince-residence','ruchit-phase1-':'ruchit-phase-1','hair-tresses-':'hair-tresses-luxe-salon'}
 def project_for_asset(name):
  for prefix,slug in PROJECT_ASSET_PREFIXES.items():
   if name.startswith(prefix): return slug
@@ -134,6 +134,8 @@ def service_body(s):
  body+='<section class="wrap section service-editorial"><div>'+eyebrow('What the service involves')+'<h2>'+s[2]+'</h2><ul class="scope-list">'+''.join('<li>'+x+'</li>' for x in d['deliverables'])+'</ul>'+link(r+'contact.html?service='+s[0],'Discuss your scope')+'</div><div>'+''.join('<article><h3>'+h+'</h3><p>'+c+'</p></article>' for h,c in d['sections'])+'</div></section>'
  related=P[2] if s[0]=='commercial-interiors' else P[1] if s[0]=='residential-interiors' else P[0]
  body+='<section class="wrap section service-proof"><div>'+eyebrow('A completed DMS project')+'<h2>Design in <em>practice.</em></h2><p>'+d['projectProof']+'</p>'+link(r+'projects/'+related['slug']+'/index.html','Explore '+related['title'])+'</div>'+img(related['gallery'][0][0],related['gallery'][0][1],r)+'</section>'
+ if s[0]=='commercial-interiors':
+  body+='<div class="wrap">'+link(r+'projects/hair-tresses-luxe-salon/index.html','See Hair Tresses Luxe Salon in Sector 68, Mohali')+'</div>'
  return body+qa_block(d['faqs'])+location_links(r)
 
 home='''<section class="hero"><div class="hero-image">'''+img('babbar-hero-enhanced','Babbar Residency by DMS Studio — colour-enhanced project photograph',cls='hero-photo',eager=True,sizes='100vw')+'''</div><div class="hero-grid" aria-hidden="true"></div><div class="hero-content wrap">'''+eyebrow('Interior design studio · Mohali & Tricity')+'''<h1 aria-label="Spaces to live. Stories to belong.">Spaces to live.<br>Stories to <em class="hero-typewriter" data-text="belong."><span class="hero-typewriter-text" aria-hidden="true">belong.</span></em></h1><div class="hero-bottom"><p>Home interiors &amp; turnkey execution.<br>Mohali, Kharar &amp; Tricity.</p>'''+link('projects.html','Explore our work','button light')+'''<span class="hero-project"><span>BABBAR RESIDENCY · MOHALI</span>Our project · Enhanced photograph</span></div></div><a class="scroll-cue" href="#walkthrough">EXPLORE THE ROOM IN 360° <span>↓</span></a></section>
@@ -178,8 +180,10 @@ for i,p in enumerate(P):
  videos=''
  if p.get('videos'):
   clips=''.join(video_element(p,v,r) for v in p['videos'])
-  videos=f'<section class="wrap section project-videos" id="project-films" aria-label="{p["title"]} videos"><div class="video-heading">{eyebrow("Project videos / Original clips")}<h2>Walk through <em>the space.</em></h2><p>{len(p["videos"])} original project clips. Select play to load a video.</p></div><div class="video-grid">{clips}</div></section>'
- video_jump=(f'<div class="project-video-jump wrap"><a class="text-link" href="#project-films">Watch all {len(p["videos"])} project videos ↓</a></div>' if p.get('videos') else '')
+  video_note='One original project clip. Select play to watch.' if len(p['videos'])==1 else f'{len(p["videos"])} original project clips. Select play to load a video.'
+  videos=f'<section class="wrap section project-videos" id="project-films" aria-label="{p["title"]} videos"><div class="video-heading">{eyebrow("Project videos / Original clips")}<h2>Walk through <em>the space.</em></h2><p>{video_note}</p></div><div class="video-grid">{clips}</div></section>'
+ video_jump_label='Watch the project video' if len(p.get('videos',[]))==1 else f'Watch all {len(p.get("videos",[]))} project videos'
+ video_jump=(f'<div class="project-video-jump wrap"><a class="text-link" href="#project-films">{video_jump_label} ↓</a></div>' if p.get('videos') else '')
  project_intro=intro(p['type']+' / '+(p['location'] if p.get('locationKnown',True) else 'Kids’ bedroom · DMS Studio Mohali'),p['title'],p['short'])
  if p.get('coverPresentation')=='full-elevation':
   project_cover=f'<div class="project-cover wrap prince-elevation-cover">{img(p["cover"],"",r,cls="elevation-backdrop",eager=True,sizes="100vw")}{img(p["cover"],p["coverAlt"],r,cls="elevation-main",eager=True,sizes="90vw")}</div>'
@@ -188,15 +192,23 @@ for i,p in enumerate(P):
  location_slug=('new-chandigarh' if p['location']=='New Chandigarh' else 'zirakpur' if p['location']=='Zirakpur' else 'mohali' if 'Mohali' in p['location'] else None) if p.get('locationKnown',True) else None
  local_link=link(r+'interior-designer-in-'+location_slug+'/index.html','Interior design in '+('New Chandigarh' if location_slug=='new-chandigarh' else location_slug.title())) if location_slug else ''
  detail=f'<section class="wrap section detail-intro"><div>{eyebrow("The project")}<h2>A closer <em>look.</em></h2><dl class="project-facts">{facts}</dl></div><div><p class="lead">{p["description"]}</p><h3>Design concept</h3><p>{p["concept"]}</p><h3>Scope</h3><p>{p["scope"]}</p><details class="material-details"><summary>Materials & finishes <span>+</span></summary><p>{p["materials"]}</p></details>{local_link}{("<p class=\"small project-area-note\">DMS Studio is based in Mohali and serves Chandigarh, Panchkula, Zirakpur, Kharar and New Chandigarh. The project location was not provided.</p>" if not p.get("locationKnown",True) else "")}</div></section>'
- photo_gallery=f'<section class="wrap gallery section" aria-label="{p["title"]} photography">'+''.join(f'<figure><a class="gallery-item" href="{r}{image_path(name,"1920")}" data-caption="{e(alt)}">{img(name,alt,r)}<span class="gallery-zoom" aria-hidden="true">↗</span></a><figcaption>{alt}</figcaption></figure>' for name,alt in p['gallery'])+'</section>'
+ def gallery(items,label):
+  return f'<section class="wrap gallery section" aria-label="{e(label)}">'+''.join(f'<figure><a class="gallery-item" href="{r}{image_path(name,"1920")}" data-caption="{e(alt)}">{img(name,alt,r)}<span class="gallery-zoom" aria-hidden="true">↗</span></a><figcaption>{e(alt)}</figcaption></figure>' for name,alt in items)+'</section>'
+ photo_gallery=gallery(p['gallery'],p['title']+' photography')
+ concept_gallery=''
+ if p.get('conceptGallery'):
+  concept_gallery='<div class="wrap section-heading"><div>'+eyebrow('Design proposal')+'<h2>3D concept views</h2><p>Selected views from the original design presentation.</p></div></div>'+gallery(p['conceptGallery'],p['title']+' 3D concepts')
+ project_cta=''
+ if p.get('service'):
+  project_cta='<section class="wrap section"><h2>Planning a salon interior?</h2>'+link(r+'services/'+p['service']+'/index.html','Explore commercial interiors')+' '+link(r+'contact.html?service='+p['service'],'Discuss your salon project')+'</section>'
  faq_html=''
  faq_schema=[]
  if p.get('faqs'):
   faq_html='<section class="wrap section faq project-faq"><div>'+eyebrow('Project details')+'<h2>Good to <em>know.</em></h2></div><div>'+''.join(f'<details><summary>{e(faq["q"])}<span aria-hidden="true">+</span></summary><p>{e(faq["a"])}</p></details>' for faq in p['faqs'])+'</div></section>'
   faq_schema=[{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':faq['q'],'acceptedAnswer':{'@type':'Answer','text':faq['a']}} for faq in p['faqs']]}]
- body=f'<div class="wrap breadcrumb"><a href="../../projects.html">Projects</a><span>/</span>{p["title"]}</div>'+project_intro+project_cover+video_jump+detail+photo_gallery+videos+faq_html+f'<div class="wrap project-credit small">Photography: {p.get("photoCredit", "DMS Studio")}{source_credit}</div><section class="wrap next-project section">{eyebrow("Continue exploring")}<a href="../{nextp["slug"]}/index.html"><h2>{nextp["title"]} <span>↗</span></h2></a></section>'
+ body=f'<div class="wrap breadcrumb"><a href="../../projects.html">Projects</a><span>/</span>{p["title"]}</div>'+project_intro+project_cover+video_jump+detail+photo_gallery+concept_gallery+videos+faq_html+project_cta+f'<div class="wrap project-credit small">Photography: {p.get("photoCredit", "DMS Studio")}{source_credit}</div><section class="wrap next-project section">{eyebrow("Continue exploring")}<a href="../{nextp["slug"]}/index.html"><h2>{nextp["title"]} <span>↗</span></h2></a></section>'
  creative_work={'@type':'CreativeWork','name':p['title'],'creator':{'@id':BASE+'#studio'},'description':p['description'],**({'locationCreated':{'@type':'Place','name':p['location']}} if p.get('locationKnown',True) else {}),'image':[BASE+image_path(name,'1280') for name,_ in p.get('gallery',[])] or [BASE+image_path(p['cover'],'1280')]}
- page('projects/'+p['slug']+'/index.html',p['title']+' | '+((p['location']+' | ') if p.get('locationKnown',True) else '')+'DMS Studio',p['seo'],body,active='Projects',image=p['cover'],schema=[creative_work,*faq_schema])
+ page('projects/'+p['slug']+'/index.html',p.get('seoTitle') or p['title']+' | '+((p['location']+' | ') if p.get('locationKnown',True) else '')+'DMS Studio',p['seo'],body,active='Projects',image=p['cover'],schema=[creative_work,*faq_schema])
 page('blog.html','Interior Design Journal | Ideas for Thoughtful Homes | DMS Studio','Original DMS Studio guides to Mohali home planning, lighting, 3BHK interiors, children’s rooms, salon design and the design process.',intro('The journal','Ideas for<br><em>thoughtful living.</em>','Explore clear, practical interior design guides shaped around Mohali homes, commercial spaces and documented DMS projects.')+'<section class="wrap section blog-index"><div class="journal-grid">'+''.join(acard(a) for a in A)+'</div></section>',active='Blog',image='blog-personal-home')
 for i,a in enumerate(A):
  r='../../';n=A[(i+1)%len(A)]

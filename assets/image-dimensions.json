@@ -2869,6 +2869,20 @@
       "height": 1086
     }
   },
+  "ruchit-phase1-living-room-staged": {
+    "640": {
+      "width": 640,
+      "height": 480
+    },
+    "1280": {
+      "width": 1280,
+      "height": 960
+    },
+    "1920": {
+      "width": 1448,
+      "height": 1086
+    }
+  },
   "ruchit-phase1-living-room-wide": {
     "640": {
       "width": 640,
@@ -3133,6 +3147,146 @@
     "1920": {
       "width": 941,
       "height": 1672
+    }
+  },
+  "hair-tresses-storefront": {
+    "640": {
+      "width": 640,
+      "height": 480
+    },
+    "1280": {
+      "width": 1280,
+      "height": 960
+    },
+    "1920": {
+      "width": 1448,
+      "height": 1086
+    }
+  },
+  "hair-tresses-salon-floor": {
+    "640": {
+      "width": 480,
+      "height": 640
+    },
+    "1280": {
+      "width": 960,
+      "height": 1280
+    },
+    "1920": {
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  "hair-tresses-styling-stations": {
+    "640": {
+      "width": 480,
+      "height": 640
+    },
+    "1280": {
+      "width": 960,
+      "height": 1280
+    },
+    "1920": {
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  "hair-tresses-reception": {
+    "640": {
+      "width": 480,
+      "height": 640
+    },
+    "1280": {
+      "width": 960,
+      "height": 1280
+    },
+    "1920": {
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  "hair-tresses-nail-station": {
+    "640": {
+      "width": 480,
+      "height": 640
+    },
+    "1280": {
+      "width": 960,
+      "height": 1280
+    },
+    "1920": {
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  "hair-tresses-pedicure": {
+    "640": {
+      "width": 480,
+      "height": 640
+    },
+    "1280": {
+      "width": 960,
+      "height": 1280
+    },
+    "1920": {
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  "hair-tresses-treatment-room": {
+    "640": {
+      "width": 480,
+      "height": 640
+    },
+    "1280": {
+      "width": 960,
+      "height": 1280
+    },
+    "1920": {
+      "width": 1086,
+      "height": 1448
+    }
+  },
+  "hair-tresses-concept-plan": {
+    "640": {
+      "width": 640,
+      "height": 213
+    },
+    "1280": {
+      "width": 1280,
+      "height": 427
+    },
+    "1920": {
+      "width": 1920,
+      "height": 640
+    }
+  },
+  "hair-tresses-concept-styling": {
+    "640": {
+      "width": 640,
+      "height": 390
+    },
+    "1280": {
+      "width": 1280,
+      "height": 779
+    },
+    "1920": {
+      "width": 1314,
+      "height": 800
+    }
+  },
+  "hair-tresses-concept-nails": {
+    "640": {
+      "width": 551,
+      "height": 640
+    },
+    "1280": {
+      "width": 1103,
+      "height": 1280
+    },
+    "1920": {
+      "width": 1164,
+      "height": 1351
     }
   }
 }

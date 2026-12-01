@@ -62,28 +62,35 @@
   .walkthrough-controls{background:transparent}
 }
 
-/* Essentia case-study photos: preserve full framing and centre every view. */
-.project-essentia-salon .project-cover img{
+/* Salon case-study photos: preserve full framing and centre every view. */
+.project-essentia-salon .project-cover img,
+.project-hair-tresses-luxe-salon .project-cover img{
   height:min(650px,74svh);
   object-fit:contain;
   background:#e9e4da;
 }
-.project-essentia-salon .gallery figure:nth-child(2){padding-top:0}
-.project-essentia-salon .gallery figure:nth-child(3){margin-top:0}
-.project-essentia-salon .gallery-item{
+.project-essentia-salon .gallery figure:nth-child(2),
+.project-hair-tresses-luxe-salon .gallery figure:nth-child(2){padding-top:0}
+.project-essentia-salon .gallery figure:nth-child(3),
+.project-hair-tresses-luxe-salon .gallery figure:nth-child(3){margin-top:0}
+.project-essentia-salon .gallery-item,
+.project-hair-tresses-luxe-salon .gallery-item{
   display:grid;
   place-items:center;
   background:#e9e4da;
 }
-.project-essentia-salon .gallery img{
+.project-essentia-salon .gallery img,
+.project-hair-tresses-luxe-salon .gallery img{
   height:auto;
   max-height:min(76svh,760px);
   object-fit:contain;
   object-position:center;
 }
 @media(max-width:600px){
-  .project-essentia-salon .project-cover img{height:min(430px,70svh)}
-  .project-essentia-salon .gallery img{max-height:78svh}
+  .project-essentia-salon .project-cover img,
+.project-hair-tresses-luxe-salon .project-cover img{height:min(430px,70svh)}
+  .project-essentia-salon .gallery img,
+.project-hair-tresses-luxe-salon .gallery img{max-height:78svh}
 }
 
 /* Falcon 66 case study: keep original room compositions centred and uncropped. */
