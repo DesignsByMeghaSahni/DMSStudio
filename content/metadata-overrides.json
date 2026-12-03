@@ -39,10 +39,12 @@
     "description": "Interior design in Kharar from our Sunny Enclave studio. Plan home storage, kitchens and turnkey interiors around your property and everyday routines."
   },
   "interior-designer-in-panchkula/index.html": {
-    "description": "DMS Studio serves Panchkula from Mohali. Explore home layouts, bedroom storage and lighting guidance, then discuss your residential or commercial brief."
+    "description": "DMS Studio serves Panchkula from Mohali. Explore home layouts, bedroom storage and lighting guidance, then discuss your residential or commercial brief.",
+    "title": "Interior Designer & Decorator in Panchkula | DMS Studio"
   },
   "interior-designer-in-zirakpur/index.html": {
-    "description": "Planning interiors in Zirakpur? Explore Yogesh Residence, custom storage and practical guidance for apartment layouts, kitchens and turnkey execution."
+    "description": "Planning interiors in Zirakpur? Explore Yogesh Residence, custom storage and practical guidance for apartment layouts, kitchens and turnkey execution.",
+    "title": "Interior Designer & Decorator in Zirakpur | DMS Studio"
   },
   "interior-designer-in-new-chandigarh/index.html": {
     "description": "Explore Essentia Salon in New Chandigarh and DMS Studio’s approach to commercial layouts, custom furniture and lighting. Discuss your home or business brief."
@@ -58,5 +60,15 @@
   },
   "credits.html": {
     "description": "DMS Studio image credits, project photography and editorial notes, with information about the contact form and Google Analytics measurement."
+  },
+  "index.html": {
+    "description": "DMS Studio (Designs by Megha Sahni): interior design and turnkey execution in Mohali, Chandigarh, Kharar and the Tricity. See our homes and salons."
+  },
+  "interior-designer-in-chandigarh/index.html": {
+    "title": "Interior Designer & Decorator in Chandigarh | DMS Studio",
+    "description": "Interior designer and decorator for Chandigarh homes, renovations and commercial spaces. DMS Studio offers design and turnkey execution from Mohali."
+  },
+  "services/modular-and-lighting/index.html": {
+    "title": "Modular Kitchen Designer in Mohali & Chandigarh | DMS Studio"
   }
 }

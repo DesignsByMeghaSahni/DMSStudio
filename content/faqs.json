@@ -48,6 +48,16 @@
       "label": "Request your project estimate",
       "items": [
         {
+          "id": "budgets-3bhk-cost-mohali",
+          "q": "How much does interior design cost for a 3BHK flat in Mohali?",
+          "a": "The cost of a 3BHK interior in Mohali depends on the rooms included, the joinery such as the kitchen and wardrobes, the finishes you choose and the condition of the site, so DMS does not publish a fixed package price. Share your floor plan and priorities and we will prepare an itemised proposal for your actual rooms. Call +91 70874 19592 or connect with us to discuss your flat."
+        },
+        {
+          "id": "budgets-per-square-foot",
+          "q": "Do interior designers in the Tricity charge per square foot?",
+          "a": "Some do. Interior work can be quoted by floor area, by item quantities or by measured joinery area, depending on the work, so always ask which area a rate uses, carpet area or built-up area. DMS prepares an itemised proposal for each project so you can compare every line. For our fees on your project, call +91 70874 19592 or connect with us."
+        },
+        {
           "id": "budgets-1",
           "q": "What budget range should I plan for 2BHK interiors in Mohali?",
           "a": "A 2BHK interior budget in Mohali depends on the rooms included, material specifications and site condition; there is no reliable fixed DMS package price. Share your floor plan and priorities to receive a written scope and current quotation."
