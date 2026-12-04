@@ -130,7 +130,12 @@ def faqpage_schema(items):
 def service_body(s):
  r='../../';d=SERVICE_DETAILS[s[0]]
  body=intro('Interior design services',s[1]+'<br><em>in Mohali &amp; Tricity.</em>',d['answer'])
- body+='<figure class="wrap feature-image">'+img(s[4],s[1]+' — editorial inspiration',r,eager=True,sizes='90vw')+'<figcaption class="image-credit">Editorial inspiration · Unsplash. See our portfolio for completed DMS projects.</figcaption></figure>'
+ photo, alt, project, project_slug = service_card_photos[s[0]]
+ body+=(
+  '<figure class="wrap feature-image">'
+  +img(photo,alt,r,eager=True,sizes='90vw')
+  +f'<figcaption class="image-credit">DMS Studio project · <a href="{r}projects/{project_slug}/index.html">{project}</a></figcaption></figure>'
+ )
  body+='<section class="wrap section service-editorial"><div>'+eyebrow('What the service involves')+'<h2>'+s[2]+'</h2><ul class="scope-list">'+''.join('<li>'+x+'</li>' for x in d['deliverables'])+'</ul>'+link(r+'contact.html?service='+s[0],'Discuss your scope')+'</div><div>'+''.join('<article><h3>'+h+'</h3><p>'+c+'</p></article>' for h,c in d['sections'])+'</div></section>'
  related=P[2] if s[0]=='commercial-interiors' else P[1] if s[0]=='residential-interiors' else P[0]
  body+='<section class="wrap section service-proof"><div>'+eyebrow('A completed DMS project')+'<h2>Design in <em>practice.</em></h2><p>'+d['projectProof']+'</p>'+link(r+'projects/'+related['slug']+'/index.html','Explore '+related['title'])+'</div>'+img(related['gallery'][0][0],related['gallery'][0][1],r)+'</section>'
@@ -150,13 +155,32 @@ about_faqs=[('Who founded DMS Studio?','DMS Studio was founded in Mohali in 2021
 about_body=intro('The studio / Since 2021','Personal by nature.<br><em>Considered by design.</em>','A Mohali-based interior design studio shaping residential and commercial spaces around the people who use them.')+founder(full=True)+process()+qa_block(about_faqs,'About the studio')
 about_schema={'@type':'Person','@id':BASE+'#megha-sahni','name':'Megha Sahni','jobTitle':'Founder and interior designer','worksFor':{'@id':BASE+'#studio'},'alumniOf':{'@type':'CollegeOrUniversity','name':'Lovely Professional University'}}
 page('about.html','About Megha Sahni & DMS Studio | Interior Designer in Mohali','Meet Megha Sahni, founder of DMS Studio since 2021. Explore the studio’s approach, documented residential and commercial interiors, and service area.',about_body,active='About',image='megha-professional',schema=[about_schema,faqpage_schema(about_faqs)])
-servicesbody=intro('Our expertise','From possibility<br>to <em>a place of your own.</em>','Residential and commercial interior design, from considered layouts to the finishing details.')+'<section class="wrap service-cards">'+''.join(f'<article class="service-feature" id="{s[0]}"><a class="service-feature-image" href="services/{s[0]}/index.html">{img(s[4],s[1]+" — editorial inspiration")}</a><div>{eyebrow(f"0{i} / {s[1]}")}<p class="image-credit">Editorial inspiration · Unsplash</p><h2>{s[2]}</h2><p>{s[3]}</p>{link("services/"+s[0]+"/index.html","Explore the service")}</div></article>' for i,s in enumerate(SERVICES,1))+'</section>'+process()+faqs()+'<div class="wrap faq-hub-link">'+link('faq.html','Explore all interior design FAQs')+'</div>'+location_links()
+service_card_photos={
+ 'residential-interiors': ('opera-02', 'Bohemian living room with a woven swing and neutral seating at Opera Home', 'Opera Home', 'opera-home'),
+ 'turnkey-interiors': ('tdi-wellington-photo-2025-04-07-13-39-36-2', 'Open-plan living and dining area with a timber partition at TDI Wellington', 'TDI Wellington 3BHK', 'tdi-wellington-3bhk'),
+ 'commercial-interiors': ('hair-tresses-styling-stations', 'Arched styling mirrors and tan salon chairs at Hair Tresses Luxe in Mohali', 'Hair Tresses Luxe Salon', 'hair-tresses-luxe-salon'),
+ 'modular-and-lighting': ('tdi-wellington-img-0227', 'Modular kitchen with grey cabinetry, a fitted counter and ceiling lighting at TDI Wellington', 'TDI Wellington 3BHK', 'tdi-wellington-3bhk'),
+}
+
+def service_card(service, number):
+ slug, label, heading, description, _, _ = service
+ photo, alt, project, project_slug = service_card_photos[slug]
+ service_url=f'services/{slug}/index.html'
+ return (
+  f'<article class="service-feature" id="{slug}">'
+  f'<a class="service-feature-image" href="{service_url}">{img(photo, alt)}</a>'
+  f'<div>{eyebrow(f"0{number} / {label}")}'
+  f'<p class="image-credit">DMS Studio project · <a href="projects/{project_slug}/index.html">{project}</a></p>'
+  f'<h2>{heading}</h2><p>{description}</p>{link(service_url, "Explore the service")}</div></article>'
+ )
+
+servicesbody=intro('Our expertise','From possibility<br>to <em>a place of your own.</em>','Residential and commercial interior design, from considered layouts to the finishing details.')+'<section class="wrap service-cards">'+''.join(service_card(service, number) for number, service in enumerate(SERVICES, 1))+'</section>'+process()+faqs()+'<div class="wrap faq-hub-link">'+link('faq.html','Explore all interior design FAQs')+'</div>'+location_links()
 page('services.html','Interior Design & Turnkey Services in Mohali | DMS Studio','Explore residential and commercial interior design, turnkey projects, kitchens and wardrobes from DMS Studio in Mohali.',servicesbody,active='Services')
 service_descriptions={'residential-interiors':'Plan residential interiors in Mohali and the Tricity with DMS Studio. Explore room layouts, storage, finishes and lighting shaped around household routines.','turnkey-interiors':'Explore turnkey interior design in Mohali with DMS Studio. Written scopes clarify design, selections, procurement and site execution responsibilities.','commercial-interiors':'Interior design for salons, offices and lifestyle spaces in Mohali and the Tricity. DMS Studio plans customer flow, team needs, custom furniture and light.','modular-and-lighting':'Plan modular kitchens, wardrobes, ceilings and lighting with DMS Studio in Mohali. Layouts coordinate storage, appliances, daylight and daily use.'}
 salon_project=next(p for p in P if p['slug']=='hair-tresses-luxe-salon')
 page('services/salon-interiors/index.html','Salon Interior Designer in Mohali & Tricity | DMS Studio','Salon and nail studio interior design and fit-out in Mohali and the Tricity. See Hair Tresses Luxe, Essentia and Sheena Nail Studio by DMS Studio.',(ROOT/'content/salon-interiors.fragment').read_text(),active='Services',image=salon_project['cover'],schema=[{'@type':'Service','name':'Salon interior design','provider':{'@id':BASE+'#studio'},'areaServed':[l['city'] for l in LOCATIONS],'serviceType':'Salon interior design and fit-out'}])
 for s in SERVICES:
- page('services/'+s[0]+'/index.html',s[1]+' in Mohali & Tricity | DMS Studio',service_descriptions[s[0]],service_body(s),active='Services',image=s[4],schema=[{'@type':'Service','name':s[1],'provider':{'@id':BASE+'#studio'},'areaServed':[l['city'] for l in LOCATIONS],'serviceType':s[1],'description':SERVICE_DETAILS[s[0]]['answer']},faqpage_schema(SERVICE_DETAILS[s[0]]['faqs'])])
+ page('services/'+s[0]+'/index.html',s[1]+' in Mohali & Tricity | DMS Studio',service_descriptions[s[0]],service_body(s),active='Services',image=service_card_photos[s[0]][0],schema=[{'@type':'Service','name':s[1],'provider':{'@id':BASE+'#studio'},'areaServed':[l['city'] for l in LOCATIONS],'serviceType':s[1],'description':SERVICE_DETAILS[s[0]]['answer']},faqpage_schema(SERVICE_DETAILS[s[0]]['faqs'])])
 project_counts={category:sum(1 for p in P if p['type'].lower()==category) for category in ('residential','commercial')}
 page('projects.html','Interior Design Projects in Mohali & Tricity | DMS Studio','View DMS Studio residences and commercial interiors in Mohali and the Tricity, including Essentia Salon, Prince Residence and Ruchit Residence.',intro('The portfolio','Every space.<br><em>A different story.</em>','Explore completed homes and commercial interiors, with photographs, project details and original walkthroughs where available.')+f'<section class="wrap section project-index"><div class="filter-bar" role="group" aria-label="Project filters"><button data-filter="all" aria-pressed="true">All projects <sup>{len(P):02}</sup></button><button data-filter="residential" aria-pressed="false">Residential <sup>{project_counts["residential"]:02}</sup></button><button data-filter="commercial" aria-pressed="false">Commercial <sup>{project_counts["commercial"]:02}</sup></button></div><p class="sr-only" id="filter-status" aria-live="polite"></p><div class="project-grid">'+''.join(card(p,n=i+1) for i,p in enumerate(P))+'</div></section>',active='Projects')
 def video_element(project,v,r):
