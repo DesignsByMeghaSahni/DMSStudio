@@ -54,5 +54,13 @@
   "commercial-and-handover-2": {
     "label": "See Sheena Nail Studio, Mohali",
     "href": "projects/sheena-3b2-nail-studio/index.html"
+  },
+  "modular-kitchen-cost": {
+    "href": "index.html#budget-planning",
+    "label": "Plan your interior budget"
+  },
+  "salon-fit-out-budget": {
+    "href": "/projects/hair-tresses-luxe-salon/",
+    "label": "See the Hair Tresses Luxe salon fit-out"
   }
 }

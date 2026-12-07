@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-13",
+  "updated": "2026-12-07",
   "categories": [
     {
       "id": "choosing-a-designer",
@@ -36,7 +36,7 @@
         {
           "id": "choosing-a-designer-6",
           "q": "How can I tell whether a portfolio shows real completed projects?",
-          "a": "Look for several views of the same room, close-up details, project context and walkthrough footage where available. Ask which images are photographs, visualisations or edited photographs. DMS project pages identify the supplied work, while the homepage Opera Home interactive scene is labelled as an AI visualisation rather than a captured property tour."
+          "a": "Look for several views of the same room, close-up details, project context and walkthrough footage where available. Ask which images are photographs, visualisations or edited photographs. DMS project pages identify the supplied work, while the homepage Opera Home interactive scene is labelled as an digital visualisation rather than a captured property tour."
         }
       ]
     },
@@ -91,6 +91,11 @@
           "id": "budgets-7",
           "q": "Are consultation, 3D drawings, taxes and site visits included in the price?",
           "a": "These should be stated individually in your proposal; do not assume every service is included in a turnkey headline. Ask about drawing revisions, visit frequency, procurement, taxes and handover support. DMS can clarify the applicable scope and budget range after reviewing your brief. Contact the studio for current fees and written terms."
+        },
+        {
+          "id": "modular-kitchen-cost",
+          "q": "How much does a modular kitchen cost in Mohali or Chandigarh?",
+          "a": "A useful estimate starts with the kitchen layout, cabinet dimensions and finish. Ask for a separate breakdown of cabinetry, hardware, countertops, installation and any electrical or plumbing changes. Confirm whether the sink, appliances and taxes are included. Share a floor plan or rough dimensions for a project-specific estimate."
         }
       ]
     },
@@ -213,6 +218,11 @@
           "id": "rooms-7",
           "q": "How can I include a mandir in a modern home?",
           "a": "Choose a calm, accessible position and plan the platform, storage and lighting around how your family uses it. Discuss the objects you want to display, cleaning needs and any ritual requirements before fixing dimensions. A mandir can belong to the home’s material palette while keeping its own distinct character."
+        },
+        {
+          "id": "keep-kitchen-cabinets",
+          "q": "Can I renovate my kitchen without replacing the existing cabinets?",
+          "a": "You may be able to keep the cabinet boxes if they are dry, sound and suit the layout. New shutters, hardware, lighting or a countertop can update the kitchen. Check for swelling, leaks and damaged fixings first. A new layout or extensive damage can make replacement the better option."
         }
       ]
     },
@@ -330,6 +340,11 @@
           "id": "commercial-and-handover-6",
           "q": "How do I book a project discussion with Designs by Megha Sahni?",
           "a": "Call +91 70874 19592 or use the contact page to prepare an enquiry. Include the property location, floor plan or photographs, rooms involved and your intended timing. Share a comfortable budget range too. The studio can then discuss the brief and prepare the next step towards a project-specific quotation."
+        },
+        {
+          "id": "salon-fit-out-budget",
+          "q": "What should I budget for a salon fit-out in Mohali?",
+          "a": "Start with the floor area and number of styling, wash and treatment stations. Ask for separate costs for plumbing, electrical work, lighting, mirrors, custom joinery and finishes. Clarify who supplies chairs, basins and equipment so you can compare quotes on the same scope."
         }
       ]
     }

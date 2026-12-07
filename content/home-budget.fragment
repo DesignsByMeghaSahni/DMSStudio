@@ -1,0 +1,68 @@
+<section class="home-budget wrap section" id="budget-planning" aria-labelledby="budget-heading">
+  <div class="home-budget-inner">
+    <div>
+      <p class="eyebrow">Interior budget planner</p>
+      <h2 id="budget-heading">Let’s plan <em>your space.</em></h2>
+      <p class="home-budget-intro">Build your interior brief in four quick steps. Start by choosing a project type. You can review your details on the enquiry form before sending them to our studio.</p>
+      <a class="text-link home-budget-faq" href="faq.html#budgets">Read the budget FAQs<span aria-hidden="true">↗</span></a>
+    </div>
+    <form class="home-budget-controls" action="contact.html#enquiry-form" method="get">
+      <ol class="home-budget-progress" aria-label="Planner progress" hidden>
+        <li>Project</li><li>Space</li><li>Budget</li><li>Visit</li>
+      </ol>
+      <fieldset data-budget-step>
+        <legend tabindex="-1">What are you planning?</legend>
+        <p class="home-budget-hint">Choose one option, then continue to enter your floor area and locality.</p>
+        <div class="home-budget-options">
+          <label><input type="radio" name="home" value="2 BHK" checked><span>2 BHK interiors</span></label>
+          <label><input type="radio" name="home" value="3 BHK"><span>3 BHK interiors</span></label>
+          <label><input type="radio" name="home" value="4 BHK+"><span>4 BHK+ interiors</span></label>
+          <label><input type="radio" name="home" value="Renovation"><span>Renovation</span></label>
+          <label><input type="radio" name="home" value="Commercial interiors"><span>Commercial interiors</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-budget-step>
+        <legend tabindex="-1">Tell us about the space.</legend>
+        <p class="home-budget-hint">Drag the slider to your approximate floor area and enter your locality. Next, choose a budget range.</p>
+        <div class="home-budget-fields">
+          <label class="home-budget-area" for="budget-area">Floor area <output id="budget-area-value" for="budget-area">1,200 sq ft</output></label>
+          <input type="range" id="budget-area" name="area" min="400" max="6000" step="50" value="1200">
+          <div class="home-budget-limits"><span>400 sq ft</span><span>6,000 sq ft</span></div>
+          <label for="budget-location">Project locality</label>
+          <input type="text" id="budget-location" name="location" maxlength="100" placeholder="e.g. Sector 68, Mohali" required>
+        </div>
+      </fieldset>
+      <fieldset data-budget-step>
+        <legend tabindex="-1">What budget do you have in mind?</legend>
+        <p class="home-budget-hint">Choose a range or select “Still deciding.” Next, you can suggest a visit date.</p>
+        <div class="home-budget-options">
+          <label><input type="radio" name="budget-range" value="Still deciding" checked><span>Still deciding</span></label>
+          <label><input type="radio" name="budget-range" value="Under ₹10 lakh"><span>Under ₹10 lakh</span></label>
+          <label><input type="radio" name="budget-range" value="₹10–20 lakh"><span>₹10–20 lakh</span></label>
+          <label><input type="radio" name="budget-range" value="₹20–35 lakh"><span>₹20–35 lakh</span></label>
+          <label><input type="radio" name="budget-range" value="₹35 lakh and above"><span>₹35 lakh and above</span></label>
+        </div>
+        <p class="home-budget-note">Choose your own spending range. Your project quote depends on the agreed scope, finishes and site conditions.</p>
+      </fieldset>
+      <fieldset data-budget-step>
+        <legend tabindex="-1">When would you prefer a visit?</legend>
+        <p class="home-budget-hint">Pick a date and time if you have a preference, then continue to review your brief and add your contact details.</p>
+        <div class="home-budget-fields">
+          <label for="budget-visit">Preferred date (optional)</label>
+          <input type="date" id="budget-visit" name="visit">
+          <div class="home-budget-options" role="group" aria-label="Preferred time">
+            <label><input type="radio" name="slot" value="Flexible" checked><span>Flexible</span></label>
+            <label><input type="radio" name="slot" value="Morning"><span>Morning</span></label>
+            <label><input type="radio" name="slot" value="Afternoon"><span>Afternoon</span></label>
+          </div>
+          <p class="home-budget-note">Continue to add your contact details and send the request. The studio will confirm availability.</p>
+        </div>
+      </fieldset>
+      <div class="home-budget-navigation">
+        <button type="button" class="button home-budget-back" hidden>Back</button>
+        <button type="button" class="button dark home-budget-next" hidden>Continue to space</button>
+        <button type="submit" class="button dark home-budget-submit">Continue to enquiry</button>
+      </div>
+    </form>
+  </div>
+</section>

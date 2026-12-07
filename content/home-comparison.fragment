@@ -1,0 +1,19 @@
+<section class="home-comparison wrap section" id="walkthrough" aria-labelledby="comparison-heading">
+  <div class="home-comparison-header">
+    <p class="eyebrow">Opera Home · Mohali</p>
+    <h2 id="comparison-heading">From bare shell <em>to finished home.</em></h2>
+    <p class="home-comparison-story">Daylight from the balcony sets the tone for this living room. A cream sofa and mustard seating warm up the space, while a woven swing adds texture and a place to pause.</p>
+    <a class="text-link" href="projects/opera-home/index.html">Explore Opera Home<span aria-hidden="true">↗</span></a>
+  </div>
+  <figure class="home-comparison-figure">
+    <div class="home-comparison-frame">
+      <img class="home-comparison-concept" src="projects/opera-home/visualizations/opera-living-raw-study.jpg" width="1440" height="1080" loading="lazy" decoding="async" alt="Digital visualization of the Opera Home living room as a bare shell with unfinished walls and concrete flooring">
+      <img class="home-comparison-photo" src="projects/opera-home/photos/optimized/opera-02-1280.webp" srcset="projects/opera-home/photos/optimized/opera-02-640.webp 640w, projects/opera-home/photos/optimized/opera-02-1280.webp 1280w, projects/opera-home/photos/optimized/opera-02-1920.webp 1920w" sizes="(max-width: 760px) 92vw, 56vw" width="1280" height="960" loading="lazy" decoding="async" alt="Completed Opera Home living room with a cream sofa, mustard seating and a woven swing">
+      <span class="home-comparison-label">Raw space</span>
+      <span class="home-comparison-label">Completed interior</span>
+      <span class="home-comparison-divider" aria-hidden="true"><span>‹ ›</span></span>
+      <input class="home-comparison-range" type="range" min="0" max="100" value="50" aria-label="Compare the reconstructed raw space and completed interior" aria-describedby="comparison-caption" hidden>
+    </div>
+    <figcaption id="comparison-caption">The raw-space image is a visualization based on the finished room.</figcaption>
+  </figure>
+</section>

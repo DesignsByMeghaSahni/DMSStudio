@@ -1,0 +1,179 @@
+.home-budget-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 6vw, 96px);
+  padding: clamp(20px, 5vw, 76px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.home-budget h2 {
+  font-size: clamp(2rem, 4vw, 4rem);
+}
+
+.home-budget-intro {
+  max-width: 42ch;
+  margin: 16px 0 24px;
+  color: var(--muted);
+}
+
+.home-budget-faq {
+  display: table;
+  margin-top: 14px;
+}
+
+.home-budget-controls {
+  display: grid;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 10px;
+  background: var(--sand);
+}
+
+.home-budget-controls fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.home-budget-controls legend {
+  margin-bottom: 8px;
+}
+
+.home-budget-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-budget-options label { position: relative; cursor: pointer; }
+
+.home-budget-options input { position: absolute; opacity: 0; }
+
+.home-budget-options span {
+  display: block;
+  padding: 8px 13px;
+  border: 1px solid var(--muted);
+  border-radius: 99px;
+}
+
+.home-budget-options input:checked + span { background: var(--ink); color: var(--paper); }
+
+.home-budget-options input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.home-budget-area, .home-budget-limits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+
+.home-budget-controls input[type="range"] { width: 100%; margin: 0; accent-color: var(--ink); }
+
+.home-budget-controls input[type="number"] { width: 100%; }
+
+.home-budget-limits, .home-budget-note { font-size: 12px; color: var(--muted); }
+
+.home-budget-result { font-weight: 700; }
+
+.home-budget-note { margin: 0; }
+
+.home-budget-controls .button { justify-self: start; }
+
+@media (max-width: 760px) {
+  .home-budget-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.home-budget-controls [hidden] { display: none; }
+
+.home-budget-controls { gap: 22px; }
+
+.home-budget-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.home-budget-progress li {
+  border-top: 3px solid #b6a99b;
+  padding-top: 7px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.home-budget-progress .is-reached { border-color: #8b5c29; color: var(--ink); }
+
+.home-budget-progress [aria-current="step"] { font-weight: 700; }
+
+.home-budget-controls legend {
+  padding: 0;
+  font: 600 clamp(1.65rem, 2.9vw, 2.5rem)/1.1 var(--serif);
+  margin-bottom: 16px;
+}
+
+.home-budget-fields { display: grid; gap: 10px; }
+
+.home-budget-fields input:not([type="range"]) {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+}
+
+.home-budget-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.home-budget-options span { border-radius: 8px; height: 100%; }
+
+.home-budget-options + .home-budget-note { margin-top: 12px; }
+
+.home-budget-navigation { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.home-budget-navigation .dark { margin-inline-start: auto; }
+
+.home-budget-back:disabled { opacity: .45; cursor: default; }
+
+@media (max-width: 390px) {
+  .home-budget-options { grid-template-columns: minmax(0, 1fr); }
+}
+
+.home-budget-inner { background: #faf8f3; }
+
+.home-budget-controls { background: #f5f1e9; border: 1px solid #e3d9ca; }
+
+.home-budget-hint {
+  margin: -4px 0 14px;
+  color: var(--muted);
+}
+
+.home-budget-options span {
+  background: #fffdf9;
+  border-color: #c5b8a6;
+}
+
+.home-budget-options input:checked + span {
+  background: #efe4d5;
+  border-color: #94785b;
+  color: var(--ink);
+}
+
+.home-budget-controls .dark {
+  background: #eadcca;
+  color: var(--ink);
+  border-color: #ad9071;
+}
+
+.home-budget-controls .dark:hover { background: #e4d2bc; }
+
+.home-budget-progress li { border-color: #d3c9ba; }
+.home-budget-progress .is-reached { border-color: #997b5c; }
+.home-budget-controls input[type="range"] { accent-color: #997b5c; }

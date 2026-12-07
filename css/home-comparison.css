@@ -1,0 +1,135 @@
+.home-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 88px);
+}
+
+.home-comparison-header {
+  max-width: 30rem;
+}
+
+.home-comparison-header .eyebrow {
+  margin-bottom: 12px;
+}
+
+.home-comparison-header h2 {
+  font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+}
+
+.home-comparison-story {
+  max-width: 36ch;
+  margin: 20px 0 24px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.home-comparison-figure {
+  margin: 0;
+}
+
+.home-comparison-frame {
+  --comparison-split: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: var(--sand);
+}
+
+.home-comparison-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.home-comparison-photo {
+  clip-path: inset(0 0 0 var(--comparison-split));
+}
+
+.home-comparison-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 11px;
+}
+
+.home-comparison-label + .home-comparison-label {
+  left: auto;
+  right: 16px;
+}
+
+.home-comparison-divider {
+  position: absolute;
+  inset-block: 0;
+  left: var(--comparison-split);
+  width: 2px;
+  background: var(--paper);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.home-comparison-divider > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 21px;
+  box-shadow: 0 2px 12px #302b2540;
+}
+
+.home-comparison-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.home-comparison-frame:focus-within {
+  outline: 2px solid #8b5c29;
+  outline-offset: 4px;
+}
+
+.home-comparison-figure figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .home-comparison {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .home-comparison-story {
+    margin: 14px 0 18px;
+  }
+
+  .home-comparison-label {
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+  }
+
+  .home-comparison-label + .home-comparison-label {
+    right: 8px;
+  }
+}

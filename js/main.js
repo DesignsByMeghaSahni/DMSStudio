@@ -90,6 +90,65 @@
     }
   });
 
+  const budgetPlanner = document.querySelector('.home-budget-controls');
+  if (budgetPlanner) {
+    const { area, visit } = budgetPlanner.elements;
+    const areaLabel = document.querySelector('#budget-area-value');
+    const progress = budgetPlanner.querySelector('.home-budget-progress');
+    const steps = [...budgetPlanner.querySelectorAll('[data-budget-step]')];
+    const back = budgetPlanner.querySelector('.home-budget-back');
+    const next = budgetPlanner.querySelector('.home-budget-next');
+    const submit = budgetPlanner.querySelector('.home-budget-submit');
+    const nextLabels = ['Continue to space', 'Continue to budget', 'Continue to visit'];
+    let currentStep = 0;
+
+    function showBudgetStep(moveFocus) {
+      steps.forEach((step, index) => {
+        step.hidden = index !== currentStep;
+        progress.children[index].classList.toggle('is-reached', index <= currentStep);
+        if (index === currentStep) progress.children[index].setAttribute('aria-current', 'step');
+        else progress.children[index].removeAttribute('aria-current');
+      });
+      back.disabled = currentStep === 0;
+      next.hidden = currentStep === steps.length - 1;
+      submit.hidden = !next.hidden;
+      if (!next.hidden) next.textContent = nextLabels[currentStep];
+      if (moveFocus) steps[currentStep].querySelector('legend').focus();
+    }
+
+    function advanceBudgetStep() {
+      const invalid = steps[currentStep].querySelector('input:invalid');
+      if (invalid) {
+        invalid.reportValidity();
+        return;
+      }
+      currentStep += 1;
+      showBudgetStep(true);
+    }
+
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
+    visit.min = today;
+    area.addEventListener('input', () => {
+      areaLabel.value = `${area.valueAsNumber.toLocaleString('en-IN')} sq ft`;
+    });
+    back.addEventListener('click', () => {
+      currentStep -= 1;
+      showBudgetStep(true);
+    });
+    next.addEventListener('click', advanceBudgetStep);
+    budgetPlanner.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && event.target.matches('input') && !next.hidden) {
+        event.preventDefault();
+        advanceBudgetStep();
+      }
+    });
+    progress.hidden = false;
+    back.hidden = false;
+    showBudgetStep(false);
+  }
+
   const form = document.querySelector('#enquiry-form');
   if (form) {
     const service = new URLSearchParams(location.search).get('service');
@@ -97,6 +156,22 @@
     const projectLocation = new URLSearchParams(location.search).get('location');
     const locationField = form.elements.namedItem('location');
     if (projectLocation && projectLocation.length <= 100 && locationField && !locationField.value) locationField.value = projectLocation;
+    const plan = new URLSearchParams(location.search);
+    const home = plan.get('home');
+    const area = Number(plan.get('area'));
+    const budget = Number(plan.get('budget'));
+    const budgetRanges = ['Under ₹10 lakh', '₹10–20 lakh', '₹20–35 lakh', '₹35 lakh and above'];
+    const range = plan.get('budget-range');
+    const visit = plan.get('visit');
+    const slot = plan.get('slot');
+    if (['2 BHK', '3 BHK', '4 BHK+', 'Renovation', 'Commercial interiors'].includes(home) && area >= 400 && area <= 6000 && Number.isInteger(area) && !form.elements.message.value) {
+      const notes = [`Project: ${home}, ${area.toLocaleString('en-IN')} sq ft.`];
+      if (budgetRanges.includes(range)) notes.push(`Planning budget: ${range}.`);
+      else if (budget >= 0.1 && budget <= 10000) notes.push(`Planning budget: ₹${budget} lakh.`);
+      if (visit && /^\d{4}-\d{2}-\d{2}$/.test(visit)) notes.push(`Preferred visit date: ${visit}.`);
+      if (['Morning', 'Afternoon'].includes(slot)) notes.push(`Preferred time: ${slot.toLowerCase()}.`);
+      form.elements.message.value = notes.join(' ');
+    }
     const submitButton = form.querySelector('button[type="submit"]');
     const result = document.querySelector('#enquiry-result');
     const resultTitle = document.querySelector('#enquiry-result-title');
