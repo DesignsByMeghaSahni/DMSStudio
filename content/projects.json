@@ -2,7 +2,7 @@
   {
     "slug": "babbar-residency",
     "title": "Babbar Residency",
-    "location": "Sector 125, Mohali",
+    "location": "Sector 125, Mohali, Chandigarh Tricity",
     "type": "Residential",
     "year": "2023",
     "cover": "babbar-03",
@@ -47,12 +47,13 @@
         "a": "The photographs show a deep green feature wall, mustard seating, warm woodwork and natural light."
       }
     ],
-    "photoCredit": "DMS Studio · colour enhancement and reframing. The TV-wall image includes a digitally added television and LED lighting."
+    "photoCredit": "DMS Studio · colour enhancement and reframing. The TV-wall image includes a digitally added television and LED lighting.",
+    "portfolioLocation": "Sector 125, Mohali"
   },
   {
     "slug": "opera-home",
     "title": "Opera Home",
-    "location": "Kurali Road, Mohali",
+    "location": "Kurali Road, Mohali, Chandigarh Tricity",
     "type": "Residential",
     "year": "2025",
     "cover": "opera-02",
@@ -97,7 +98,8 @@
         "a": "Yes. The project record notes remote coordination for an NRI client."
       }
     ],
-    "photoCredit": "DMS Studio · colour enhancement and reframing"
+    "photoCredit": "DMS Studio · colour enhancement and reframing",
+    "portfolioLocation": "Kurali Road, Mohali"
   },
   {
     "slug": "essentia-salon",
@@ -439,7 +441,7 @@
   {
     "slug": "falcon-66",
     "title": "Falcon 66 Residence",
-    "location": "Falcon Society, Sector 66, Mohali",
+    "location": "Falcon Society, Sector 66, Mohali, Chandigarh Tricity",
     "type": "Residential",
     "year": "",
     "cover": "falcon-66-living-room-wide",
@@ -594,12 +596,13 @@
     ],
     "photoCredit": "DMS Studio · colour enhancement and reframing",
     "cardCover": "falcon-66-living-room-01",
-    "cardCoverAlt": "Ivory living room with a timber media console, curved coffee table and teal swing at Falcon Society, Sector 66, Mohali"
+    "cardCoverAlt": "Ivory living room with a timber media console, curved coffee table and teal swing at Falcon Society, Sector 66, Mohali",
+    "portfolioLocation": "Falcon Society, Sector 66, Mohali"
   },
   {
     "slug": "sachdeva-125",
     "title": "Sachdeva Residence",
-    "location": "Sector 125, Mohali",
+    "location": "Sector 125, Mohali, Chandigarh Tricity",
     "type": "Residential",
     "year": "",
     "cover": "sachdeva-125-living-room-wide",
@@ -887,12 +890,13 @@
         "a": "The photographs show decorative wall panelling, built-in cabinetry, upholstered bedroom features, integrated lighting and stone-look flooring. Exact brands and specifications were not supplied."
       }
     ],
-    "photoCredit": "DMS Studio · colour enhancement, reframing and construction-dust cleanup. Living/dining visualizations and site-stage photographs are identified in their captions; protective film on existing televisions was digitally removed"
+    "photoCredit": "DMS Studio · colour enhancement, reframing and construction-dust cleanup. Living/dining visualizations and site-stage photographs are identified in their captions; protective film on existing televisions was digitally removed",
+    "portfolioLocation": "Sector 125, Mohali"
   },
   {
     "slug": "tdi-wellington-3bhk",
     "title": "TDI Wellington 3BHK Apartment",
-    "location": "TDI Wellington, Sector 117, Mohali",
+    "location": "TDI Wellington, Sector 117, Mohali, Chandigarh Tricity",
     "type": "Residential",
     "year": "",
     "cover": "tdi-wellington-photo-2025-04-07-13-39-36-2",
@@ -1158,12 +1162,13 @@
       "870002e404bc453099d84b5367809eaf-web.mp4",
       "870002e404bc453099d84b5367809eaf.MOV",
       "870002e404bc453099d84b5367809eaf.mp4"
-    ]
+    ],
+    "portfolioLocation": "TDI Wellington, Sector 117, Mohali"
   },
   {
     "slug": "sheena-3b2-nail-studio",
     "title": "Sheena Nail Studio",
-    "location": "Phase 3B2, Mohali",
+    "location": "Phase 3B2, Mohali, Chandigarh Tricity",
     "type": "Commercial",
     "cover": "sheena-nail-studio-overview",
     "coverAlt": "Wide, professionally colour-balanced view of Sheena Nail Studio in Phase 3B2, Mohali",
@@ -1303,12 +1308,13 @@
         "a": "Sheena Nail Studio is a commercial interior project by DMS Studio."
       }
     ],
-    "photoCredit": "Project photographs supplied to DMS Studio · colour enhancement, reframing and people cleanup"
+    "photoCredit": "Project photographs supplied to DMS Studio · colour enhancement, reframing and people cleanup",
+    "portfolioLocation": "Phase 3B2, Mohali"
   },
   {
     "slug": "prince-residence",
     "title": "Prince Residence",
-    "location": "Sector 123, Mohali",
+    "location": "Sector 123, Mohali, Chandigarh Tricity",
     "type": "Residential",
     "cover": "prince-123-exterior-cleaned",
     "coverAlt": "Retouched street-facing elevation of Prince Residence in Sector 123, Mohali, with the house facade unobstructed",
@@ -1542,12 +1548,13 @@
       }
     ],
     "photoCredit": "Project photographs supplied to DMS Studio; web colour enhancement and wire removal by DMS Studio",
-    "coverPresentation": "full-elevation"
+    "coverPresentation": "full-elevation",
+    "portfolioLocation": "Sector 123, Mohali"
   },
   {
     "slug": "ruchit-phase-1",
     "title": "Ruchit Residence",
-    "location": "Phase 1, Mohali",
+    "location": "Phase 1, Mohali, Chandigarh Tricity",
     "type": "Residential",
     "cover": "ruchit-phase1-exterior-wide-view-one",
     "coverAlt": "Wide street-facing view of Ruchit Residence, a 400-gaj kothi in Phase 1, Mohali",
@@ -1872,17 +1879,18 @@
         "height": 1280,
         "duration": 8.71
       }
-    ]
+    ],
+    "portfolioLocation": "Phase 1, Mohali"
   },
   {
     "slug": "hair-tresses-luxe-salon",
     "title": "Hair Tresses Luxe Salon",
-    "location": "The Medallion, Sector 68, Mohali",
+    "location": "The Medallion, Sector 68, Mohali, Chandigarh Tricity",
     "type": "Commercial",
     "year": "October 2026",
     "cover": "hair-tresses-storefront",
     "coverAlt": "Glazed Hair Tresses Luxe entrance with reception and waiting seats in Sector 68, Mohali",
-    "seoTitle": "Hair Tresses Luxe Salon Interior, Mohali | DMS Studio",
+    "seoTitle": "Hair Tresses Luxe Salon Interior, Mohali, Chandigarh | DMS Studio",
     "seo": "Tour Hair Tresses Luxe Salon at The Medallion, Sector 68, Mohali. See the reception, arched styling stations and nail bar designed by DMS Studio.",
     "short": "Walk into Hair Tresses Luxe at The Medallion and you can see reception, a row of arched styling mirrors and the lit nail display from the entrance.",
     "description": "We designed and built the interiors for Hair Tresses Luxe Salon at The Medallion in Sector 68, Mohali. The project was completed in October 2026. The salon is long and narrow, so the layout starts with a simple idea: keep the middle clear and give each service a spot of its own.",
@@ -1959,6 +1967,7 @@
         "a": "Yes. Share your floor plan, the services you plan to offer and the number of chairs or stations you need. We can discuss layout, lighting and what the fit-out would cover."
       }
     ],
-    "cardCopy": "A Sector 68 salon with a curved reception desk, arched styling mirrors and a nail bar along one clear aisle."
+    "cardCopy": "A Sector 68 salon with a curved reception desk, arched styling mirrors and a nail bar along one clear aisle.",
+    "portfolioLocation": "The Medallion, Sector 68, Mohali"
   }
 ]
