@@ -56,13 +56,20 @@
       'Preferred start': values.get('start-date'),
       'Target completion': values.get('target-date')
     };
-    form.querySelectorAll('[data-question]').forEach(question => {
-      const title = question.querySelector('legend').textContent;
-      const note = question.querySelector('textarea');
-      const choices = values.getAll(question.querySelector('input').name);
-      if (choices.length) payload[title] = choices.join(', ');
-      if (note.value.trim()) payload[`Note · ${title}`] = note.value.trim();
+    const sections = steps.map(step => {
+      const answers = Array.from(step.querySelectorAll('[data-question]')).flatMap(question => {
+        const title = question.querySelector('legend').textContent.trim();
+        const note = question.querySelector('textarea').value.trim();
+        const choices = values.getAll(question.querySelector('input').name);
+        if (!choices.length && !note) return [];
+        const lines = [title];
+        if (choices.length) lines.push(`Answer: ${choices.join(', ')}`);
+        if (note) lines.push(`Note: ${note}`);
+        return [lines.join('\n')];
+      });
+      return [step.querySelector('h2').textContent.trim(), ...answers].join('\n\n');
     });
+    payload.message = sections.join('\n\n---\n\n');
     return payload;
   }
 
