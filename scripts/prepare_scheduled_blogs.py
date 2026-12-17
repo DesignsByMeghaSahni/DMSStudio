@@ -229,6 +229,11 @@ function updateSitemap(xml, now) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), now = new Date();
+    if (url.hostname === "dmsstudio.in") {
+      url.hostname = "www.dmsstudio.in";
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     const article = articleForPath(url.pathname);
     if (article && !visible(article.publishDate, now)) {
       return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" } });

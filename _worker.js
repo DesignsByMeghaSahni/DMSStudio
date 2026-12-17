@@ -1,5 +1,5 @@
 // Advanced-mode Cloudflare Pages worker: IST-gated articles and date-aware listings.
-const SCHEDULED = [{"slug":"small-home-mandir-design-mohali","publishDate":"2026-11-02"},{"slug":"warm-winter-home-interiors-mohali","publishDate":"2026-11-09"},{"slug":"guest-bedroom-design-indian-homes","publishDate":"2026-11-16"},{"slug":"modular-kitchen-planning-mohali-checklist","publishDate":"2026-11-23"},{"slug":"christmas-decor-small-indian-living-room","publishDate":"2026-11-30"},{"slug":"office-interior-planning-mohali-2027","publishDate":"2026-12-07"},{"slug":"ai-interior-design-vs-real-home-planning","publishDate":"2026-12-14"},{"slug":"3bhk-interior-quotation-checklist-mohali","publishDate":"2026-12-21"},{"slug":"plan-home-interiors-2027-renovation-timeline","publishDate":"2026-12-28"},{"slug":"3bhk-interior-cost-mohali-2027","publishDate":"2027-01-04"}];
+const SCHEDULED = [{"slug":"small-home-mandir-design-mohali","publishDate":"2026-11-02"},{"slug":"warm-winter-home-interiors-mohali","publishDate":"2026-11-09"},{"slug":"guest-bedroom-design-indian-homes","publishDate":"2026-11-16"},{"slug":"modular-kitchen-planning-mohali-checklist","publishDate":"2026-11-23"},{"slug":"christmas-decor-small-indian-living-room","publishDate":"2026-11-30"},{"slug":"office-interior-planning-mohali-2027","publishDate":"2026-12-07"},{"slug":"ai-interior-design-vs-real-home-planning","publishDate":"2026-12-14"},{"slug":"3bhk-interior-quotation-checklist-mohali","publishDate":"2027-01-04"},{"slug":"plan-home-interiors-2027-renovation-timeline","publishDate":"2026-12-28"},{"slug":"3bhk-interior-cost-mohali-2027","publishDate":"2026-12-21"},{"slug":"new-flat-interiors-mohali-possession-guide","publishDate":"2027-01-11"}];
 const IST = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 function istParts(now = new Date()) {
@@ -32,6 +32,11 @@ function updateSitemap(xml, now) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), now = new Date();
+    if (url.hostname === "dmsstudio.in") {
+      url.hostname = "www.dmsstudio.in";
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     const article = articleForPath(url.pathname);
     if (article && !visible(article.publishDate, now)) {
       return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" } });
