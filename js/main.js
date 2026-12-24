@@ -176,6 +176,11 @@
     const result = document.querySelector('#enquiry-result');
     const resultTitle = document.querySelector('#enquiry-result-title');
     const resultMessage = document.querySelector('#enquiry-result-message');
+    const showUnconfirmedDelivery = () => {
+      resultTitle.textContent = 'We couldn’t confirm your enquiry yet.';
+      resultMessage.textContent = 'It may still reach us. To avoid sending it twice, email dmsstudiomohali@gmail.com to check if we received it.';
+      result.dataset.state = 'error';
+    };
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (submitButton.disabled || !form.reportValidity()) return;
@@ -193,6 +198,10 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
         });
+        if (response.status >= 500) {
+          showUnconfirmedDelivery();
+          return;
+        }
         const payload = await response.json().catch(() => ({}));
         const accepted = response.ok && (payload.success === true || payload.success === 'true');
         if (!accepted) throw new Error(payload.message || 'The form service did not accept the enquiry.');
@@ -203,6 +212,10 @@
         result.dataset.state = 'success';
       } catch (error) {
         console.warn('Enquiry submission failed:', error.message);
+        if (controller.signal.aborted || error instanceof TypeError) {
+          showUnconfirmedDelivery();
+          return;
+        }
         resultTitle.textContent = 'Your enquiry could not be sent.';
         resultMessage.textContent = 'Please try again, or email dmsstudiomohali@gmail.com directly. Your form details have not been confirmed as delivered.';
         result.dataset.state = 'error';

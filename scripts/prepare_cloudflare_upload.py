@@ -28,6 +28,12 @@ def copy_file(path):
 
 for path in public_paths():
     copy_file(path.relative_to(ROOT))
+contact_page = DEST / "contact.html"
+contact_html = contact_page.read_text(encoding="utf-8")
+contact_page.write_text(
+    contact_html.replace("js/main.js?v=tracking-20261119", "js/main.js?v=enquiry-20261224"),
+    encoding="utf-8",
+)
 for path in [ROOT / "404.html", *ROOT.glob("google*.html")]:
     if path.is_file(): copy_file(path.relative_to(ROOT))
 copy_file(Path("_redirects"))
