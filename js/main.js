@@ -178,15 +178,16 @@
     const resultMessage = document.querySelector('#enquiry-result-message');
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
+      if (submitButton.disabled || !form.reportValidity()) return;
       result.hidden = true;
       submitButton.disabled = true;
       submitButton.dataset.originalLabel = submitButton.textContent;
       submitButton.textContent = 'Sending…';
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 20000);
+      const isProduction = ['dmsstudio.in', 'www.dmsstudio.in'].includes(location.hostname);
+      const timeout = setTimeout(() => controller.abort(), 50000);
       try {
-        const response = await fetch(form.action, {
+        const response = await fetch(isProduction ? '/api/enquiry' : form.action, {
           signal: controller.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },

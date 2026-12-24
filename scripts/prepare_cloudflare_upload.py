@@ -41,7 +41,7 @@ if args.functions:
     # Published blog articles are ordinary static pages and should not consume
     # a Functions request when crawlers visit them.
     scheduled = json.loads((ROOT / "content/scheduled-articles.json").read_text())
-    include = ["/", "/index.html", "/blog", "/blog/", "/blog.html", "/sitemap.xml"]
+    include = ["/", "/index.html", "/blog", "/blog/", "/blog.html", "/sitemap.xml", "/api/enquiry"]
     for article in scheduled:
         article_path = f"/blog/{article['slug']}"
         include.extend((article_path, f"{article_path}/*"))
