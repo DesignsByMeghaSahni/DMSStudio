@@ -10,7 +10,7 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://www.dmsstudio.in'
 MAIN = ['index.html', 'about.html', 'services.html', 'projects.html', 'blog.html',
-        'contact.html', 'faq.html', 'credits.html']
+        'contact.html', 'faq.html', 'credits.html', 'privacy.html']
 
 def public_paths():
     paths = [ROOT / name for name in MAIN]

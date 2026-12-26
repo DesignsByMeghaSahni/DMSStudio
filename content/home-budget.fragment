@@ -4,6 +4,7 @@
       <p class="eyebrow">Interior budget planner</p>
       <h2 id="budget-heading">Let’s plan <em>your space.</em></h2>
       <p class="home-budget-intro">Build your interior brief in four quick steps. Start by choosing a project type. You can review your details on the enquiry form before sending them to our studio.</p>
+      <a class="text-link home-budget-faq" href="/blog/3bhk-interior-cost-mohali-2027/">Read the Mohali 3BHK cost guide<span aria-hidden="true">↗</span></a>
       <a class="text-link home-budget-faq" href="faq.html#budgets">Read the budget FAQs<span aria-hidden="true">↗</span></a>
     </div>
     <form class="home-budget-controls" action="contact.html#enquiry-form" method="get">

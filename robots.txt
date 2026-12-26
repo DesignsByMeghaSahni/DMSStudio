@@ -6,4 +6,11 @@ Disallow: /scripts/
 Disallow: /content/
 Disallow: /sites/
 Disallow: /assets/originals/
+Disallow: /node_modules/
+Disallow: /creative/
+Disallow: /marketing/
+Disallow: /output/
+Disallow: /Ready%20to%20Post/
+Disallow: /lg-dms-home/
+Disallow: /client-survey/
 Sitemap: https://www.dmsstudio.in/sitemap.xml

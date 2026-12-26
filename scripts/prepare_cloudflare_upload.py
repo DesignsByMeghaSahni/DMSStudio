@@ -37,6 +37,7 @@ contact_page.write_text(
 for path in [ROOT / "404.html", *ROOT.glob("google*.html")]:
     if path.is_file(): copy_file(path.relative_to(ROOT))
 copy_file(Path("_redirects"))
+copy_file(Path("_headers"))
 copy_file(Path("llms.txt"))
 copy_file(Path("client-survey/index.html"))
 for name in (("robots.txt", "sitemap.xml") if args.functions else ("_worker.js", "robots.txt", "sitemap.xml")):
@@ -47,7 +48,7 @@ if args.functions:
     # Published blog articles are ordinary static pages and should not consume
     # a Functions request when crawlers visit them.
     scheduled = json.loads((ROOT / "content/scheduled-articles.json").read_text())
-    include = ["/", "/index.html", "/blog", "/blog/", "/blog.html", "/sitemap.xml", "/api/enquiry"]
+    include = ["/", "/index.html", "/blog", "/blog/", "/blog.html", "/sitemap.xml", "/api/enquiry", "/api/client-survey"]
     for article in scheduled:
         article_path = f"/blog/{article['slug']}"
         include.extend((article_path, f"{article_path}/*"))
@@ -70,7 +71,7 @@ for folder in public_pages:
 
 for folder in ("css", "js", "images"):
     copytree(ROOT / folder, DEST / folder,
-             ignore=lambda _directory, names: [name for name in names if name == ".DS_Store"])
+             ignore=lambda _directory, names: [name for name in names if name in (".DS_Store", "house-materials.js")])
 
 runtime_assets = (
     "assets/favicon.svg", "assets/favicon-32.png", "assets/favicon-64.png", "assets/favicon.ico",
