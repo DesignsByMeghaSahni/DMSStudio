@@ -1,5 +1,13 @@
 // Advanced-mode Cloudflare Pages worker: IST-gated articles and date-aware listings.
 const SCHEDULED = [{"slug":"small-home-mandir-design-mohali","publishDate":"2026-11-02"},{"slug":"warm-winter-home-interiors-mohali","publishDate":"2026-11-09"},{"slug":"guest-bedroom-design-indian-homes","publishDate":"2026-11-16"},{"slug":"modular-kitchen-planning-mohali-checklist","publishDate":"2026-11-23"},{"slug":"christmas-decor-small-indian-living-room","publishDate":"2026-11-30"},{"slug":"office-interior-planning-mohali-2027","publishDate":"2026-12-07"},{"slug":"ai-interior-design-vs-real-home-planning","publishDate":"2026-12-14"},{"slug":"3bhk-interior-quotation-checklist-mohali","publishDate":"2027-01-04"},{"slug":"plan-home-interiors-2027-renovation-timeline","publishDate":"2026-12-28"},{"slug":"3bhk-interior-cost-mohali-2027","publishDate":"2026-12-21"},{"slug":"new-flat-interiors-mohali-possession-guide","publishDate":"2027-01-11"}];
+// Legacy Wix /post/* URLs -> nearest blog guide, else blog index (mirrors _redirects;
+// advanced-mode worker runs first, so redirects must live here too).
+const LEGACY_POSTS = {
+  "/post/modern-mandir-pooja-unit-design-ideas-tricity-homes": "/blog/small-home-mandir-design-mohali/",
+  "/post/innovative-interior-design-ideas-for-every-space-with-dms-studio-1": "/blog/interior-design-ideas-for-every-room-mohali/",
+  "/post/discover-diverse-interior-styles-for-homes": "/blog/interior-design-ideas-for-every-room-mohali/",
+  "/post/best-false-ceiling-designs-for-drawing-rooms-in-panchkula-kothis": "/blog/the-art-of-layered-light/"
+};
 const IST = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 function istParts(now = new Date()) {
@@ -77,6 +85,10 @@ export default {
       url.hostname = "www.dmsstudio.in";
       url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname === "/post" || url.pathname.startsWith("/post/")) {
+      const target = LEGACY_POSTS[url.pathname.replace(/\/+$/, "")] || "/blog/";
+      return Response.redirect(url.origin + target, 301);
     }
     if (url.pathname === "/api/client-survey" || url.pathname === "/api/enquiry") {
       return handleFormApi(request, url.pathname);

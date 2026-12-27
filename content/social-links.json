@@ -25,6 +25,12 @@
       "url": "https://www.behance.net/dms-studio"
     },
     {
+      "id": "pinterest",
+      "category": "social",
+      "label": "Pinterest",
+      "url": "https://in.pinterest.com/designbymeghasahni/"
+    },
+    {
       "id": "google-business",
       "category": "listing",
       "label": "Google Business Profile",
@@ -40,7 +46,13 @@
       "id": "justdial",
       "category": "listing",
       "label": "Justdial",
-      "url": "https://jsdl.in/DT-19G9D9LQA36"
+      "url": "https://www.justdial.com/Kharar/Dms-Studio-Near-Arista-Hotel-Mohali-Sector-125/0172PX172-X172-220309140520-A5F5_BZDET"
+    },
+    {
+      "id": "medium",
+      "category": "schema-only",
+      "label": "Medium",
+      "url": "https://medium.com/@designbymeghasahni"
     }
   ],
   "googleBusinessProfile": "https://share.google/L5Y3g26Lgr34GhKNI"

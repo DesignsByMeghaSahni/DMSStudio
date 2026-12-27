@@ -62,14 +62,16 @@
     "description": "DMS Studio image credits, project photography and editorial notes, with information about the contact form and Google Analytics measurement."
   },
   "index.html": {
-    "description": "DMS Studio (Designs by Megha Sahni): interior design and turnkey execution in Mohali, Chandigarh and the Tricity. See our homes and salons."
+    "title": "Interior Designer in Mohali | ₹1,900–2,200/sq ft | DMS Studio",
+    "description": "DMS Studio (Designs By Megha Sahni), Mohali: complete interiors ₹1,900–2,200/sq ft, consultancy ₹110–140/sq ft. Rated 5.0 on JustDial (75 ratings). Call 70874 19592."
   },
   "interior-designer-in-chandigarh/index.html": {
-    "title": "Interior Designer & Decorator in Chandigarh | DMS Studio",
-    "description": "Interior designer and decorator for Chandigarh homes, renovations and commercial spaces. DMS Studio offers design and turnkey execution from Mohali."
+    "title": "Interior Designer in Chandigarh | ₹1,900–2,200/sq ft | DMS",
+    "description": "Interior designer for Chandigarh homes & renovations: complete interiors ₹1,900–2,200/sq ft, consultancy ₹110–140/sq ft. DMS Studio, 5.0 on JustDial. Call 70874 19592."
   },
   "services/modular-and-lighting/index.html": {
-    "title": "Modular Kitchen Designer in Mohali & Chandigarh | DMS Studio"
+    "title": "Modular Kitchen Designer Mohali | Wardrobe & Lighting | DMS",
+    "description": "Modular kitchen, wardrobe, false ceiling & lighting design in Mohali & Chandigarh. Consultancy ₹110–140/sq ft. DMS Studio, 5.0 on JustDial. Call 70874 19592."
   },
   "projects/babbar-residency/index.html": {
     "title": "Babbar Residency, 3BHK in Sector 125 Mohali | DMS Studio"
@@ -88,5 +90,25 @@
   },
   "blog/interior-design-ideas-for-every-room-mohali/index.html": {
     "description": "Room-by-room interior ideas for Mohali homes: entry, living room, bedroom, kitchen, storage and lighting, with real DMS Studio project examples."
+  },
+  "interior-designer-in-mohali/index.html": {
+    "title": "Interior Designer in Mohali | ₹1,900–2,200/sq ft | DMS Studio",
+    "description": "Interior designer in Mohali: complete home interiors ₹1,900–2,200/sq ft, 3BHK ₹30–44 lakh in ~2.5 months. DMS Studio rated 5.0 on JustDial (75 ratings). Call 70874 19592."
+  },
+  "services/residential-interiors/index.html": {
+    "title": "Residential Interior Designer Mohali | ₹1,900–2,200/sq ft",
+    "description": "Residential interiors in Mohali & Tricity at ₹1,900–2,200/sq ft complete, or consultancy ₹110–140/sq ft. DMS Studio, rated 5.0 on JustDial. Call 70874 19592."
+  },
+  "services/turnkey-interiors/index.html": {
+    "title": "Turnkey Interior Designer in Mohali | ₹1,900–2,200/sq ft",
+    "description": "Turnkey interiors in Mohali & Tricity: design + execution ₹1,900–2,200/sq ft, 3BHK ready in ~2.5 months. DMS Studio, 5.0 on JustDial (75 ratings). Call 70874 19592."
+  },
+  "services/commercial-interiors/index.html": {
+    "title": "Commercial Interior Designer in Mohali & Tricity | DMS",
+    "description": "Commercial interiors in Mohali & Tricity — salons, offices, lifestyle spaces. Consultancy ₹110–140/sq ft. DMS Studio, rated 5.0 on JustDial. Call 70874 19592."
+  },
+  "services/salon-interiors/index.html": {
+    "title": "Salon Interior Designer in Mohali & Tricity | DMS Studio",
+    "description": "Salon & nail studio interior design and fit-out in Mohali & Tricity. See Hair Tresses Luxe, Essentia, Sheena. DMS Studio, 5.0 on JustDial. Call 70874 19592."
   }
 }
