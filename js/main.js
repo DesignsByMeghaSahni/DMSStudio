@@ -201,17 +201,28 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: enquiryBody
         });
+        // Direct fallback as FormData: simple request, no CORS preflight
+        // (cross-origin JSON can be blocked before reaching FormSubmit).
+        const sendDirect = () => fetch(form.action, {
+          signal: controller.signal,
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
         let response;
         try {
-          response = await sendEnquiry(isProduction ? '/api/enquiry' : form.action);
-          if (isProduction && (response.status === 404 || response.status === 405)) {
-            response = await sendEnquiry(form.action);
+          response = isProduction ? await sendEnquiry('/api/enquiry') : await sendDirect();
+          if (isProduction && response.status !== 400 && response.status < 500) {
+            const probe = await response.clone().json().catch(() => ({}));
+            if (!(response.ok && (probe.success === true || probe.success === 'true'))) {
+              response = await sendDirect();
+            }
           }
         } catch (fetchError) {
-          // API route unreachable: retry once direct. Never after a 400/403/502
-          // response or a timeout abort — that could duplicate the enquiry.
+          // API route unreachable: retry once direct. Never after a timeout
+          // abort — that could duplicate the enquiry.
           if (!isProduction || controller.signal.aborted || !(fetchError instanceof TypeError)) throw fetchError;
-          response = await sendEnquiry(form.action);
+          response = await sendDirect();
         }
         if (response.status >= 500) {
           showUnconfirmedDelivery();

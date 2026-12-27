@@ -396,7 +396,7 @@ function submitBrief(){
   var payload={
     '_subject':'New Client Design Brief — DMS Studio','_template':'table',
     '_honey':form.elements._honey.value,
-    'Name':d.name,'Phone / WhatsApp':d.phone,'City / Area':d.city,'Email':d.email||'—',
+    'Name':d.name,'Phone / WhatsApp':d.phone,'City / Area':d.city,
     'Approx size (sq ft)':d.size||'—','Property type':d.propertyType.join(', ')||'—',
     'Possession':d.possession.join(', ')||'—','Family members':d.family||'—',
     'Budget':d.budget.join(', '),'What they need':d.need.join(', '),
@@ -408,30 +408,16 @@ function submitBrief(){
     'Submitted at (IST)':new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}),
     'Page':location.href
   };
-  var host=location.hostname;
-  var url=(host==='www.dmsstudio.in'||host==='dmsstudio.in')
-    ? '/api/client-survey'
-    : 'https://formsubmit.co/ajax/dmsstudiomohali@gmail.com';
+  if(d.email) payload['email']=d.email;
   btnNext.disabled=true; btnNext.textContent='Sending…';
   var controller=('AbortController' in window)?new AbortController():null;
   var timer=controller?setTimeout(function(){controller.abort();},50000):null;
-  function sendTo(target){
-    return fetch(target,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(payload),signal:controller?controller.signal:undefined})
-    .then(function(r){ return r.json().catch(function(){return{};}).then(function(p){ return {ok:r.ok,status:r.status,payload:p}; }); });
-  }
-  var attempt=sendTo(url);
-  if(url==='/api/client-survey'){
-    /* Worker/API route missing (404/405) or unreachable: retry once direct
-       to FormSubmit. Never on 400/403/502 — that could duplicate a lead. */
-    attempt=attempt.then(function(res){
-      if(res.status===404||res.status===405) return sendTo('https://formsubmit.co/ajax/dmsstudiomohali@gmail.com');
-      return res;
-    },function(err){
-      if(controller&&controller.signal.aborted) throw err;
-      return sendTo('https://formsubmit.co/ajax/dmsstudiomohali@gmail.com');
-    });
-  }
+  /* Same delivery route as the working contact form: JSON POST straight to
+     FormSubmit ajax. No /api middleman (that route is not live). */
+  var attempt=fetch('https://formsubmit.co/ajax/dmsstudiomohali@gmail.com',
+    {method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+     body:JSON.stringify(payload),signal:controller?controller.signal:undefined})
+  .then(function(r){ return r.json().catch(function(){return{};}).then(function(p){ return {ok:r.ok,status:r.status,payload:p}; }); });
   attempt
   .then(function(res){
     if(timer) clearTimeout(timer);
