@@ -258,6 +258,7 @@ document.querySelectorAll('[data-chips]').forEach(function(box){
         return;
       } else { arr.push(label); }
       syncChips(key); saveDraft();
+      if(state.step===7) renderReview();
     });
     box.appendChild(b);
   });
@@ -414,9 +415,24 @@ function submitBrief(){
   btnNext.disabled=true; btnNext.textContent='Sending…';
   var controller=('AbortController' in window)?new AbortController():null;
   var timer=controller?setTimeout(function(){controller.abort();},50000):null;
-  fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify(payload),signal:controller?controller.signal:undefined})
-  .then(function(r){ return r.json().catch(function(){return{};}).then(function(p){ return {ok:r.ok,payload:p}; }); })
+  function sendTo(target){
+    return fetch(target,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload),signal:controller?controller.signal:undefined})
+    .then(function(r){ return r.json().catch(function(){return{};}).then(function(p){ return {ok:r.ok,status:r.status,payload:p}; }); });
+  }
+  var attempt=sendTo(url);
+  if(url==='/api/client-survey'){
+    /* Worker/API route missing (404/405) or unreachable: retry once direct
+       to FormSubmit. Never on 400/403/502 — that could duplicate a lead. */
+    attempt=attempt.then(function(res){
+      if(res.status===404||res.status===405) return sendTo('https://formsubmit.co/ajax/dmsstudiomohali@gmail.com');
+      return res;
+    },function(err){
+      if(controller&&controller.signal.aborted) throw err;
+      return sendTo('https://formsubmit.co/ajax/dmsstudiomohali@gmail.com');
+    });
+  }
+  attempt
   .then(function(res){
     if(timer) clearTimeout(timer);
     var accepted=res.ok && (res.payload.success===true||res.payload.success==='true');

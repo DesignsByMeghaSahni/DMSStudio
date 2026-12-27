@@ -192,12 +192,27 @@
       const isProduction = ['dmsstudio.in', 'www.dmsstudio.in'].includes(location.hostname);
       const timeout = setTimeout(() => controller.abort(), 50000);
       try {
-        const response = await fetch(isProduction ? '/api/enquiry' : form.action, {
+        // FormData already carries _subject/_template/_honey, so the same
+        // payload works direct to FormSubmit (form.action) as a fallback.
+        const enquiryBody = JSON.stringify(Object.fromEntries(new FormData(form).entries()));
+        const sendEnquiry = target => fetch(target, {
           signal: controller.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+          body: enquiryBody
         });
+        let response;
+        try {
+          response = await sendEnquiry(isProduction ? '/api/enquiry' : form.action);
+          if (isProduction && (response.status === 404 || response.status === 405)) {
+            response = await sendEnquiry(form.action);
+          }
+        } catch (fetchError) {
+          // API route unreachable: retry once direct. Never after a 400/403/502
+          // response or a timeout abort — that could duplicate the enquiry.
+          if (!isProduction || controller.signal.aborted || !(fetchError instanceof TypeError)) throw fetchError;
+          response = await sendEnquiry(form.action);
+        }
         if (response.status >= 500) {
           showUnconfirmedDelivery();
           return;

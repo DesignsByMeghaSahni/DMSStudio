@@ -29,6 +29,47 @@ function updateSitemap(xml, now) {
   return entries ? xml.replace("</urlset>", `${entries}\n</urlset>`) : xml;
 }
 
+// Form delivery API (worker mode): mirrors functions/api/*.js so POSTs work
+// in the Advanced Mode deploy, where Pages Functions are not included.
+const FORM_DELIVERY_URL = "https://formsubmit.co/ajax/dmsstudiomohali@gmail.com";
+const SURVEY_LIMITS = {"Name":120,"Phone / WhatsApp":20,"City / Area":120,"Email":200,"Approx size (sq ft)":20,"Property type":100,"Possession":100,"Family members":300,"Budget":100,"What they need":150,"Move-in target":20,"Budget notes":1000,"Styles (up to 3)":300,"Colours loved":400,"Gold accents":100,"Rooms to design":500,"Homes / interiors loved":1500,"Colours / materials disliked":1000,"Definitely want / don’t want":1500,"Lifestyle":400,"Submitted at (IST)":100,"Page":300};
+const SURVEY_REQUIRED = ["Name","Phone / WhatsApp","City / Area","Budget","What they need"];
+const ENQUIRY_LIMITS = {name:150,email:254,phone:60,location:200,service:100,message:5000};
+function apiReply(success,status){ return Response.json({success},{status,headers:{"Cache-Control":"no-store"}}); }
+async function deliverForm(data,subject){
+  try{
+    const response = await fetch(FORM_DELIVERY_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...data,_subject:subject,_template:"table"}),signal:AbortSignal.timeout(45000)});
+    const result = await response.json().catch(()=>({}));
+    return response.ok && (result.success===true||result.success==="true") ? apiReply(true,200) : apiReply(false,502);
+  }catch{ return apiReply(false,502); }
+}
+async function handleFormApi(request,pathname){
+  if(request.method!=="POST") return apiReply(false,405);
+  if(request.headers.get("Origin")!==new URL(request.url).origin) return apiReply(false,403);
+  const input = await request.json().catch(()=>null);
+  if(!input||input._honey) return apiReply(false,400);
+  if(pathname==="/api/client-survey"){
+    const brief={};
+    for(const [field,limit] of Object.entries(SURVEY_LIMITS)){
+      const value=input[field]??"";
+      if(typeof value!=="string"||value.length>limit) return apiReply(false,400);
+      if(SURVEY_REQUIRED.includes(field)&&!value.trim()) return apiReply(false,400);
+      brief[field]=value.trim();
+    }
+    if(brief["Phone / WhatsApp"].replace(/\D/g,"").length<10) return apiReply(false,400);
+    if(brief.Email&&brief.Email!=="—"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brief.Email)) return apiReply(false,400);
+    return deliverForm(brief,"New Client Design Brief — DMS Studio");
+  }
+  const enquiry={};
+  for(const [field,limit] of Object.entries(ENQUIRY_LIMITS)){
+    const value=input[field]??"";
+    if(typeof value!=="string"||value.length>limit||(field!=="phone"&&!value.trim())) return apiReply(false,400);
+    enquiry[field]=value.trim();
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) return apiReply(false,400);
+  return deliverForm(enquiry,"New website enquiry — DMS Studio");
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), now = new Date();
@@ -36,6 +77,9 @@ export default {
       url.hostname = "www.dmsstudio.in";
       url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname === "/api/client-survey" || url.pathname === "/api/enquiry") {
+      return handleFormApi(request, url.pathname);
     }
     const article = articleForPath(url.pathname);
     if (article && !visible(article.publishDate, now)) {
