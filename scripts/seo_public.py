@@ -18,7 +18,7 @@ def public_paths():
         paths.extend((ROOT / folder).glob('*/index.html') if folder != 'areas-we-serve'
                      else [ROOT / folder / 'index.html'])
     paths.extend(ROOT.glob('interior-designer-in-*/index.html'))
-    for slug in ['best-interior-designers-in-mohali','interior-cost-calculator','2bhk-interior-cost-mohali','4bhk-interior-cost-mohali','wardrobe-cost-mohali','false-ceiling-cost-mohali','interior-designer-tdi-wellington-sector-117-mohali','interior-designer-falcon-society-sector-66-mohali','luxury-interior-designer-sector-125-mohali']:
+    for slug in ['best-interior-designers-in-mohali','interior-cost-calculator','2bhk-interior-cost-mohali','4bhk-interior-cost-mohali','wardrobe-cost-mohali','false-ceiling-cost-mohali','interior-designer-tdi-wellington-sector-117-mohali','interior-designer-falcon-society-sector-66-mohali','luxury-interior-designer-sector-125-mohali','luxury-interior-designer-sector-123-mohali','luxury-interior-designer-phase-1-mohali','salon-interior-designer-sector-68-mohali','salon-interior-designer-phase-3b2-mohali','luxury-interior-designer-zirakpur-case-study','salon-interior-designer-new-chandigarh','nri-home-interior-designer-mohali']:
         paths.append(ROOT / slug / 'index.html')
     return sorted({p for p in paths if p.is_file()})
 
