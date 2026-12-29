@@ -415,19 +415,34 @@ function submitBrief(){
   };
   if(d.email) payload['email']=d.email;
   btnNext.disabled=true; btnNext.textContent='Sending…';
-  var controller=('AbortController' in window)?new AbortController():null;
-  var timer=controller?setTimeout(function(){controller.abort();},50000):null;
-  /* Same delivery route as the working contact form: JSON POST straight to
-     FormSubmit ajax. No /api middleman (that route is not live). */
-  var attempt=fetch('https://formsubmit.co/ajax/dmsstudiomohali@gmail.com',
-    {method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-     body:JSON.stringify(payload),signal:controller?controller.signal:undefined})
-  .then(function(r){ return r.json().catch(function(){return{};}).then(function(p){ return {ok:r.ok,status:r.status,payload:p}; }); });
+  /* FormSubmit ajax delivery with retries: JSON, then form-encoded
+     (no preflight), then JSON again. FormSubmit has known 521 outages;
+     retries + saved draft keep leads from being lost. */
+  function sendOnce(asForm){
+    var controller=('AbortController' in window)?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort();},25000):null;
+    var opts={method:'POST',headers:{'Accept':'application/json'},signal:controller?controller.signal:undefined};
+    if(asForm){
+      var fd=new FormData();
+      Object.keys(payload).forEach(function(k){ fd.append(k,payload[k]); });
+      opts.body=fd;
+    }else{
+      opts.headers['Content-Type']='application/json';
+      opts.body=JSON.stringify(payload);
+    }
+    return fetch('https://formsubmit.co/ajax/dmsstudiomohali@gmail.com',opts)
+      .then(function(r){ return r.json().catch(function(){return{};}).then(function(p){ return {ok:r.ok,status:r.status,payload:p}; }); })
+      .then(function(res){ if(timer) clearTimeout(timer); return res; })
+      .catch(function(e){ if(timer) clearTimeout(timer); throw e; });
+  }
+  function accepted(res){ return res.ok && (res.payload.success===true||res.payload.success==='true'); }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+  var attempt=sendOnce(false)
+    .then(function(res){ if(accepted(res)) return res; return wait(3000).then(function(){ return sendOnce(true); }); })
+    .then(function(res){ if(accepted(res)) return res; return wait(5000).then(function(){ return sendOnce(false); }); });
   attempt
   .then(function(res){
-    if(timer) clearTimeout(timer);
-    var accepted=res.ok && (res.payload.success===true||res.payload.success==='true');
-    if(!accepted) throw new Error('not accepted');
+    if(!accepted(res)) throw new Error('not accepted');
     try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
     if(Array.isArray(window.dataLayer)) window.dataLayer.push({event:'generate_lead',method:'client_design_brief',page_path:location.pathname});
     form.hidden=true;
@@ -438,7 +453,6 @@ function submitBrief(){
     live.textContent='Thank you. Your design brief has been sent to DMS Studio.';
   })
   .catch(function(){
-    if(timer) clearTimeout(timer);
     btnNext.disabled=false; btnNext.textContent='Try sending again ✓';
     showError('err-submit','We couldn\u2019t confirm delivery. Your answers are saved on this device — please tap “Try sending again”, or reach us on WhatsApp at 70874 19592.');
   });
