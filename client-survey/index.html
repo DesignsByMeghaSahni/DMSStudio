@@ -137,6 +137,7 @@ footer a{color:var(--gold-dark)}
         <div class="field"><label for="f-email">Email <span class="optional">(optional — for a copy / updates)</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com"></div>
       </div>
       <div class="field"><label for="f-size">Approx size (sq ft)</label><input id="f-size" name="size" type="number" inputmode="numeric" min="100" max="50000" placeholder="e.g. 1800"></div>
+      <fieldset class="field"><legend>Home type <span class="req">*</span></legend><div class="chips" data-chips="homeType" data-mode="single"></div></fieldset>
       <fieldset class="field"><legend>Property type</legend><div class="chips" data-chips="propertyType" data-mode="single"></div></fieldset>
       <fieldset class="field"><legend>Possession</legend><div class="chips" data-chips="possession" data-mode="single"></div></fieldset>
       <div class="field"><label for="f-family">Family members — kids / elders / pets</label><input id="f-family" name="family" type="text" maxlength="300" placeholder="e.g. Couple + 1 kid (6 yrs) + parents"></div>
@@ -148,6 +149,7 @@ footer a{color:var(--gold-dark)}
       <div class="step-head"><span class="step-num">2</span><div><h2 id="s2-title" tabindex="-1">Budget &amp; timeline</h2><p>Honest numbers help us plan honestly.</p></div></div>
       <fieldset class="field"><legend>Budget <span class="req">*</span></legend><div class="chips" data-chips="budget" data-mode="single"></div></fieldset>
       <fieldset class="field"><legend>What do you need? <span class="req">*</span></legend><div class="chips" data-chips="need" data-mode="single"></div></fieldset>
+      <fieldset class="field"><legend>Possession status <span class="req">*</span></legend><div class="chips" data-chips="possessionStatus" data-mode="single"></div></fieldset>
       <div class="field"><label for="f-movein">Move-in target (month / year)</label><input id="f-movein" name="moveIn" type="month"></div>
       <div class="field"><label for="f-budget-note">Anything else about budget?</label><textarea id="f-budget-note" name="budgetNote" maxlength="1000" placeholder="Priorities, phases, must-haves within budget…"></textarea></div>
       <p class="error-msg" id="err-2" role="alert"></p>
@@ -215,6 +217,8 @@ footer a{color:var(--gold-dark)}
 (function(){
 'use strict';
 var CHIP_OPTIONS = {
+  homeType:['1BHK/Studio','2BHK','3BHK','4BHK','Villa/independent house','Salon/commercial','Other'],
+  possessionStatus:['Already have possession','Within 3 months','3-6 months','6-12 months','12+ months','Not booked yet'],
   propertyType:['3 BHK','4 BHK','Penthouse','Villa / Independent house','Other'],
   possession:['Ready to move in','Under construction','Possession expected soon'],
   budget:['₹30–45 lakh','₹45–60 lakh','₹60–80 lakh','₹80 lakh–1.2 Cr','₹1.2 Cr+','Not sure — guide me'],
@@ -227,7 +231,7 @@ var CHIP_OPTIONS = {
 };
 var TEXT_FIELDS = ['name','phone','city','email','size','family','moveIn','budgetNote','loved','dislike','mustHaves'];
 var LABELS = {name:'Name',phone:'Phone / WhatsApp',city:'City / Area',email:'Email',size:'Approx size (sq ft)',family:'Family members',
-  propertyType:'Property type',possession:'Possession',budget:'Budget',need:'What you need',moveIn:'Move-in target',
+  homeType:'Home type',propertyType:'Property type',possession:'Possession',possessionStatus:'Possession status',budget:'Budget',need:'What you need',moveIn:'Move-in target',
   budgetNote:'Budget notes',styles:'Styles (up to 3)',colours:'Colours you love',goldAccents:'Gold accents',
   rooms:'Rooms to design',loved:'Homes / interiors loved',dislike:'Colours / materials disliked',
   mustHaves:'Definitely want / don\u2019t want',lifestyle:'Lifestyle'};
@@ -350,10 +354,11 @@ function validateStep(n){
       showError('err-1','Just need '+bad.join(', ')+' to continue.');
       form.querySelector('.invalid').focus(); return false;
     }
+    if(!state.chips.homeType.length){ showError('err-1','Please pick your home type to continue.'); return false; }
   }
   if(n===2){
-    if(!state.chips.budget.length || !state.chips.need.length){
-      showError('err-2','Please pick a budget range and what you need — “Not sure — guide me” is perfectly fine.');
+    if(!state.chips.budget.length || !state.chips.need.length || !state.chips.possessionStatus.length){
+      showError('err-2','Please pick a budget range, what you need and possession status — “Not sure — guide me” is perfectly fine.');
       return false;
     }
   }
@@ -397,8 +402,8 @@ function submitBrief(){
     '_subject':'New Client Design Brief — DMS Studio','_template':'table',
     '_honey':form.elements._honey.value,
     'Name':d.name,'Phone / WhatsApp':d.phone,'City / Area':d.city,
-    'Approx size (sq ft)':d.size||'—','Property type':d.propertyType.join(', ')||'—',
-    'Possession':d.possession.join(', ')||'—','Family members':d.family||'—',
+    'Approx size (sq ft)':d.size||'—','Home type':d.homeType.join(', '),'Property type':d.propertyType.join(', ')||'—',
+    'Possession':d.possession.join(', ')||'—','Possession status':d.possessionStatus.join(', '),'Family members':d.family||'—',
     'Budget':d.budget.join(', '),'What they need':d.need.join(', '),
     'Move-in target':d.moveIn||'—','Budget notes':d.budgetNote||'—',
     'Styles (up to 3)':d.styles.join(', ')||'—','Colours loved':d.colours.join(', ')||'—',
